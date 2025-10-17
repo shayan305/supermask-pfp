@@ -1,0 +1,5 @@
+{
+  "name": "Supermask",
+  "description": "An AI-powered photo editing tool that applies a mask from one image onto a person in another image using the Gemini API.",
+  "requestFramePermissions": []
+}
