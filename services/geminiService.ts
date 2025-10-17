@@ -1,11 +1,25 @@
 import { GoogleGenAI, Modality } from "@google/genai";
 import type { UploadedImage } from '../types';
 
-const getAi = () => {
-  if (!process.env.API_KEY) {
-    throw new Error("API_KEY environment variable is not set.");
+// This 'declare' block tells TypeScript about the VITE_API_KEY variable,
+// resolving any potential build errors.
+declare global {
+  interface ImportMeta {
+    readonly env: {
+      readonly VITE_API_KEY: string;
+    }
   }
-  return new GoogleGenAI({ apiKey: process.env.API_KEY });
+}
+
+const getAi = () => {
+  // This is the correct way to access environment variables in a Vite project.
+  const apiKey = import.meta.env.VITE_API_KEY;
+
+  if (!apiKey) {
+    // The error message is now more specific to guide you.
+    throw new Error("VITE_API_KEY environment variable is not set. Please check your Vercel project settings.");
+  }
+  return new GoogleGenAI({ apiKey });
 };
 
 /**
